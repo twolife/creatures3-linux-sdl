@@ -1,0 +1,29 @@
+$ readelf -d lc2e | grep NEEDED
+ 0x00000001 (NEEDED)                     Shared library: [lc2elib.so]
+ 0x00000001 (NEEDED)                     Shared library: [libSDLStretch.so]
+ 0x00000001 (NEEDED)                     Shared library: [libgtk-1.2.so.0]
+ 0x00000001 (NEEDED)                     Shared library: [libgdk-1.2.so.0]
+ 0x00000001 (NEEDED)                     Shared library: [libglib-1.2.so.0]
+ 0x00000001 (NEEDED)                     Shared library: [libz.so.1]
+ 0x00000001 (NEEDED)                     Shared library: [libSDL-1.2.so.0]
+ 0x00000001 (NEEDED)                     Shared library: [libpthread.so.0]
+ 0x00000001 (NEEDED)                     Shared library: [libSDL_mixer-1.2.so.0]
+ 0x00000001 (NEEDED)                     Shared library: [libstdc++-libc6.1-2.so.3]
+ 0x00000001 (NEEDED)                     Shared library: [libm.so.6]
+ 0x00000001 (NEEDED)                     Shared library: [libc.so.6]
+
+$ readelf -V lc2e | grep "gnu.version_r" -B0 -A9999
+Version needs section '.gnu.version_r' contains 3 entries:
+ Addr: 0x000000000804ad9c  Offset: 0x00002d9c  Link: 5 (.dynstr)
+  000000: Version: 1  File: libpthread.so.0  Cnt: 1
+  0x0010:   Name: GLIBC_2.0  Flags: none  Version: 5
+  0x0020: Version: 1  File: libdl.so.2  Cnt: 2
+  0x0030:   Name: GLIBC_2.1  Flags: none  Version: 6
+  0x0040:   Name: GLIBC_2.0  Flags: none  Version: 3
+  0x0050: Version: 1  File: libc.so.6  Cnt: 2
+  0x0060:   Name: GLIBC_2.1  Flags: none  Version: 4
+  0x0070:   Name: GLIBC_2.0  Flags: none  Version: 2
+
+
+WTF ?? libdl.so.2 not in DT_NEEDED
+
